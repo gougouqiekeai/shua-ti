@@ -158,10 +158,14 @@ if(name.endsWith(".docx")){if(!window.mammoth)await loadScript("https://cdnjs.cl
 const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value}
 if(name.endsWith(".pdf")){if(!window.pdfjsLib){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}
-const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out="";
-for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();
-let line="",lastY=null;tc.items.forEach(it=>{const y=Math.round(it.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>2){out+=line+"\n";line=""}line+=it.str+" ";lastY=y});out+=line+"\n"}
-return out}
+const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+const msg=document.getElementById("impMsg");let done=0;
+const pages=await Promise.all(Array.from({length:pdf.numPages},async(_,k)=>{
+const pg=await pdf.getPage(k+1);const tc=await pg.getTextContent();
+let out="",line="",lastY=null;tc.items.forEach(it=>{const y=Math.round(it.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>2){out+=line+"\n";line=""}line+=it.str+" ";lastY=y});out+=line+"\n";
+done++;if(msg)msg.textContent="并行拆题中… "+done+"/"+pdf.numPages+" 页";
+return out}));
+return pages.join("")}
 throw new Error("只支持 PDF / Word(.docx) / TXT")}
 function splitQs(text){
 const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -179,7 +183,7 @@ return qs.filter(q=>q.stem.length>2)}
 async function doImport(){
 const f=document.getElementById("impFile").files[0],msg=document.getElementById("impMsg");
 if(!f){msg.textContent="先选文件";return}
-msg.textContent="正在拆题…";
+msg.textContent="并行拆题中…";
 try{
 const text=await extractText(f);
 const parts=splitQs(text);
