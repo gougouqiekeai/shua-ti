@@ -14,7 +14,7 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#e8eaf2;min-height:100dvh;background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(212,175,55,.14),transparent 60%),linear-gradient(160deg,#0b0d16,#10131f 55%,#0a0c13)}
 button{font:inherit;cursor:pointer}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 110px}
+.wrap{max-width:880px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 110px}
 h1{font-size:26px;margin:8px 0 4px}.sub{color:#9aa1b5;font-size:14px;margin-bottom:18px}
 .card{background:rgba(28,31,46,.72);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px;margin:12px 0;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .bank{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;color:inherit}
@@ -44,7 +44,7 @@ input[type=search],textarea{width:100%;background:rgba(255,255,255,.06);border:1
 textarea{min-height:76px;resize:vertical}
 .list button{display:block;width:100%;text-align:left;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.55}
 .katex{font-size:1.05em}.hide{display:none}
-@media(max-width:640px){.wrap{padding:14px 12px 110px}.stem{font-size:17px}h1{font-size:22px}}
+@media(max-width:640px){.wrap{padding:calc(14px + env(safe-area-inset-top)) 12px 110px}.stem{font-size:17px}h1{font-size:22px}}
 </style></head><body>
 <div class="wrap" id="app"></div>
 <div class="nav hide" id="nav">
